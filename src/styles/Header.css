@@ -1,0 +1,136 @@
+/* ===== 💻 Desktop & General Styles ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background-color: #d4d3d3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #6b3e2e;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  padding: 6px 10px;
+  transition: color 0.3s ease, background 0.3s ease, border-radius 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #fff;
+  background-color: #6b3e2e;
+  border-radius: 6px;
+}
+
+/* Call-to-Action Button */
+.primary-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 20px;
+  background: #9c5b2f;
+  color: white;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.primary-btn:hover {
+  background: #383737;
+  transform: translateY(-2px);
+}
+
+/* Hamburger Button (Desktop එකේදී හංගන්න) */
+.menu-toggle-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: #6b3e2e;
+  cursor: pointer;
+  outline: none;
+}
+
+.mobile-cta { display: none; }
+.desktop-cta { display: block; }
+
+/* ===== 📱 Responsive (Mobile & Phone) ===== */
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+
+  /* Hamburger බටන් එක පෙන්වීම */
+  .menu-toggle-btn {
+    display: block;
+    z-index: 101; /* මෙනු එක උඩින් බටන් එක පේන්න */
+  }
+
+  .desktop-cta { 
+    display: none; 
+  }
+  
+  .mobile-cta { 
+    display: block; 
+    margin-top: 15px; 
+    text-align: center;
+    width: 100%;
+  }
+
+  /* මෙනු එක මුලින්ම පේන්නේ නැති වෙන්න හංගනවා */
+  .nav-links {
+    position: absolute;
+    top: 90px; /* Header එකේ උස */
+    left: 0;
+    width: 100%;
+    background-color: #d4d3d3; /* Header එකේම color එක දුන්නා ලස්සන වෙන්න */
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0; 
+    overflow: hidden; 
+    transition: max-height 0.3s ease-in-out, padding 0.3s ease; /* Smooth effect */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #bcbcbc;
+    box-sizing: border-box;
+  }
+
+  /* React වලින් 'active' class එක වැටුනොත් මෙනු එක දිග ඇරෙනවා */
+  .nav-links.active {
+    max-height: 500px; /* ඇතුලේ තියෙන items වල උසට සරිලන සේ */
+    padding-bottom: 20px;
+  }
+}
