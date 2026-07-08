@@ -25,11 +25,11 @@ const productsData = [
   { id: "NI020", name: "Baby Crochet purse holder (NI020)", price: "500.00", image: "/NI020.jpeg", category: "accessories", material: "Hana Wool" },
   
   { id: "NI021", name: "T-shirt Yarn Pen Holder (NI021)", price: "850.00", image: "/NI021.jfif", category: "accessories", material: "T-shirt Yarn" },
-  { id: "NI022", name: "Granny Square Flower Shoulder Bag (NI022)", price: "3,500.00", image: "/NI022.jfif", category: "bags", material: "Milk Cotton" },
-  { id: "NI023", name: "Crochet Mini Gift Box / Jewelry Box (NI023)", price: "950.00", image: "/NI023.jfif", category: "accessories", material: "Milk Cotton" },
-  { id: "NI024", name: "Granny Square Book Cover / Pouch (NI024)", price: "1,200.00", image: "/NI024.jfif", category: "accessories", material: "Milk Cotton" },
-  { id: "NI025", name: "Granny Square Cosmetic / Pencil Pouch (NI025)", price: "1,400.00", image: "/NI025.jfif", category: "accessories", material: "Milk Cotton" },
-  { id: "NI026", name: "Handmade Crochet Full Sleeve Sweater (NI026)", price: "4,500.00", image: "/NI026.jfif", category: "clothing", material: "Milk Cotton" },
+  { id: "NI022", name: "Granny Square Flower Shoulder Bag (NI022)", price: "2,200.00", image: "/NI022.jfif", category: "bags", material: "Milk Cotton" },
+  { id: "NI023", name: "Crochet Mini Gift Box / Jewelry Box (NI023)", price: "350.00", image: "/NI023.jfif", category: "accessories", material: "Milk Cotton" },
+  { id: "NI024", name: "Granny Square Book Cover / Pouch (NI024)", price: "2,200.00", image: "/NI024.jfif", category: "accessories", material: "Milk Cotton" },
+  { id: "NI025", name: "Granny Square Cosmetic / Pencil Pouch (NI025)", price: "400.00", image: "/NI025.jfif", category: "accessories", material: "Milk Cotton" },
+  { id: "NI026", name: "Handmade Crochet Full Sleeve Sweater (NI026)", price: "2,500.00", image: "/NI026.jfif", category: "clothing", material: "Milk Cotton" },
   { id: "NI027", name: "Crochet Flower Bouquet (NI027)", price: "2,800.00", image: "/NI027.jfif", category: "flowers", material: "Milk Cotton" }
 ];
 
