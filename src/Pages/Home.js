@@ -60,20 +60,20 @@ const Home = () => {
             </Link>
             
             <Link 
-              to="/about" 
-              className="secondary-btn" 
-              style={secondaryBtnStyle}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-3px)";
-                e.currentTarget.style.background = "rgba(20, 20, 20, 0.2)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.background = "rgba(12, 12, 12, 0.1)";
-              }}
-            >
-              Learn More
-            </Link>
+  to="/about" 
+  className="secondary-btn" 
+  style={secondaryBtnStyle}
+  onMouseEnter={(e) => {
+    e.currentTarget.style.transform = "translateY(-3px)";
+    e.currentTarget.style.background = "rgba(0, 0, 0, 0.05)"; // Mouse එක උඩට ගියාම සියුම් අළු පාටක් වෙනවා
+  }}
+  onMouseLeave={(e) => {
+    e.currentTarget.style.transform = "translateY(0)";
+    e.currentTarget.style.background = "transparent"; // සාමාන්‍ය වෙලාවට පසුබිම Transparent
+  }}
+>
+  Learn More
+</Link>
           </div>
         </div>
         
@@ -203,13 +203,13 @@ const primaryBtnStyle = {
 
 const secondaryBtnStyle = {
   padding: "13px 28px",
-  background: "rgba(20, 20, 20, 0.07)",
-  color: "white",
+  background: "transparent",          // Background එක transparent කලා
+  color: "#080808",                  // අකුරු කළු කලා
   textDecoration: "none",
   borderRadius: "30px",
   fontWeight: "600",
   fontSize: "15px",
-  border: "1px solid rgba(255, 255, 255, 0.2)",
+  border: "2px solid #080808",       // Border එක පැහැදිලි කළු පාට කලා (2px bold)
   transition: "all 0.3s ease",
   display: "inline-block"
 };
