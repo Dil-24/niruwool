@@ -1,136 +1,252 @@
-/* ===== 💻 Desktop & General Styles ===== */
+/* ===== 💻 Desktop & General Modern Styles ===== */
+:root {
+  --primary-pink: #e84393;
+  --dark-burgundy: #6b3e2e;
+  --warm-gold: #d4a373;
+  --text-dark: #2d3436;
+  --text-muted: #636e72;
+  --bg-light: #fffcfd;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 .header {
+  width: 100%;
+  background-color: var(--bg-light);
+  border-bottom: 1px solid #f7e6eb;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: var(--transition-smooth);
+}
+
+/* සයිට් එක පහළට ස්ක්‍රෝල් කරද්දී ලස්සන වෙන හැටි */
+.header.scrolled {
+  background-color: rgba(255, 252, 253, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 5px 0;
+  box-shadow: 0 4px 20px rgba(232, 67, 147, 0.06);
+}
+
+.header-container {
+  max-width: 1300px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 60px;
-  background-color: #d4d3d3;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  padding: 12px 40px;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  text-decoration: none;
 }
 
 .logo-img {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  border-radius: 8px;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 50%; /* වඩාත් වෘත්තීය පෙනුමකට රවුම් හැඩයක් */
+  border: 2px solid #ffeef2;
+  transition: var(--transition-smooth);
+}
+
+.header-left:hover .logo-img {
+  transform: rotate(5px) scale(1.03);
 }
 
 .logo-text {
-  font-size: 24px;
-  font-weight: 700;
-  color: #6b3e2e;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--dark-burgundy);
+  letter-spacing: -0.5px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.logo-text-accent {
+  color: var(--primary-pink);
+  font-weight: 600;
 }
 
 .nav-links {
   display: flex;
-  gap: 25px;
+  gap: 32px;
   align-items: center;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: #555;
+  color: var(--text-dark);
   font-weight: 500;
-  padding: 6px 10px;
-  transition: color 0.3s ease, background 0.3s ease, border-radius 0.3s ease;
+  font-size: 15px;
+  padding: 8px 4px;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+/* ලස්සන Underline Hover Effect එකක් */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-pink);
+  transition: var(--transition-smooth);
 }
 
 .nav-links a:hover {
-  color: #fff;
-  background-color: #6b3e2e;
-  border-radius: 6px;
+  color: var(--primary-pink);
 }
 
-/* Call-to-Action Button */
+.nav-links a:hover::after,
+.nav-links a.active-link::after {
+  width: 100%;
+}
+
+.nav-links a.active-link {
+  color: var(--primary-pink);
+  font-weight: 600;
+}
+
+/* Call-to-Action Premium Button */
 .primary-btn {
   display: inline-block;
   text-decoration: none;
-  padding: 10px 20px;
-  background: #9c5b2f;
+  padding: 11px 24px;
+  background: linear-gradient(135deg, var(--dark-burgundy) 0%, #522f23 100%);
   color: white;
-  border-radius: 25px;
-  font-weight: 500;
-  transition: background 0.3s ease, transform 0.2s ease;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 15px rgba(107, 62, 46, 0.2);
+  transition: var(--transition-smooth);
 }
 
 .primary-btn:hover {
-  background: #383737;
+  background: linear-gradient(135deg, var(--primary-pink) 0%, #d82a7a 100%);
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(232, 67, 147, 0.3);
 }
 
-/* Hamburger Button (Desktop එකේදී හංගන්න) */
+/* Hamburger Animation Mechanics */
 .menu-toggle-btn {
   display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
   background: none;
   border: none;
-  font-size: 30px;
-  color: #6b3e2e;
   cursor: pointer;
-  outline: none;
+  padding: 0;
+  z-index: 1100;
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--dark-burgundy);
+  transition: var(--transition-smooth);
+  transform-origin: left center;
+}
+
+.menu-toggle-btn.open .hamburger-line:nth-child(1) {
+  transform: rotate(45deg);
+  background-color: var(--primary-pink);
+}
+
+.menu-toggle-btn.open .hamburger-line:nth-child(2) {
+  width: 0%;
+  opacity: 0;
+}
+
+.menu-toggle-btn.open .hamburger-line:nth-child(3) {
+  transform: rotate(-45deg);
+  background-color: var(--primary-pink);
 }
 
 .mobile-cta { display: none; }
 .desktop-cta { display: block; }
 
-/* ===== 📱 Responsive (Mobile & Phone) ===== */
+/* ===== 📱 Responsive Modern Sidebar Drawer (Mobile) ===== */
 @media (max-width: 768px) {
-  .header {
-    padding: 15px 20px;
+  .header-container {
+    padding: 12px 24px;
   }
 
-  /* Hamburger බටන් එක පෙන්වීම */
   .menu-toggle-btn {
-    display: block;
-    z-index: 101; /* මෙනු එක උඩින් බටන් එක පේන්න */
+    display: flex;
   }
 
   .desktop-cta { 
     display: none; 
   }
-  
-  .mobile-cta { 
-    display: block; 
-    margin-top: 15px; 
-    text-align: center;
-    width: 100%;
+
+  /* පහළට කඩාගෙන වැටෙන්නේ නැතුව, දකුණු පැත්තෙන් ලස්සනට එන Side Drawer එකක් */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--bg-light);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 100px 30px 40px 30px;
+    box-shadow: -6px 0 30px rgba(0, 0, 0, 0.08);
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    box-sizing: border-box;
   }
 
-  /* මෙනු එක මුලින්ම පේන්නේ නැති වෙන්න හංගනවා */
-  .nav-links {
-    position: absolute;
-    top: 90px; /* Header එකේ උස */
-    left: 0;
-    width: 100%;
-    background-color: #d4d3d3; /* Header එකේම color එක දුන්නා ලස්සන වෙන්න */
-    flex-direction: column;
-    gap: 0;
-    padding: 0;
-    max-height: 0; 
-    overflow: hidden; 
-    transition: max-height 0.3s ease-in-out, padding 0.3s ease; /* Smooth effect */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  .nav-links.active {
+    right: 0;
   }
 
   .nav-links a {
     width: 100%;
+    text-align: left;
+    padding: 12px 0;
+    font-size: 16px;
+    border-bottom: 1px solid #f7e6eb;
+  }
+
+  .nav-links a::after {
+    display: none; /* Mobile වලදී hover underline එක අයින් කළා */
+  }
+
+  .mobile-cta { 
+    display: block; 
+    width: 100%;
+    margin-top: 25px;
+  }
+
+  .mobile-cta .primary-btn {
+    width: 100%;
     text-align: center;
-    padding: 15px 0;
-    border-bottom: 1px solid #bcbcbc;
     box-sizing: border-box;
   }
 
-  /* React වලින් 'active' class එක වැටුනොත් මෙනු එක දිග ඇරෙනවා */
-  .nav-links.active {
-    max-height: 500px; /* ඇතුලේ තියෙන items වල උසට සරිලන සේ */
-    padding-bottom: 20px;
+  /* පිටුපස බ්ලර් කරන පසුබිම් වැස්ම */
+  .menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    animation: fadeIn 0.3s ease;
   }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

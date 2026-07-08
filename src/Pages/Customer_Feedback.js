@@ -18,7 +18,12 @@ const Customer_Feedback = () => {
           
         />
          <FeedbackCard
-          image="/feedback3.jpg"
+          image="/feedback3.jfif"
+          name="Happy Customer"
+          
+        />
+         <FeedbackCard
+          image="/feedback4.jfif"
           name="Happy Customer"
           
         />
