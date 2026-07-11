@@ -250,3 +250,47 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* ==========================================================================
+   🚨 MOBILE DRAWER AND SCREEN FIXES (DO NOT REMOVE)
+   ========================================================================== */
+
+/* මුළු සයිට් එකම දෙපැත්තට හොලවන එක සම්පූර්ණයෙන්ම බ්ලොක් කරයි */
+html, body {
+  overflow-x: hidden !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+@media (max-width: 768px) {
+  /* මෙනුව එළියට පැනලා පිටුව තල්ලු කරන එක නවත්වන්න fixed width සෘණ අගයක් දීම */
+  .nav-links {
+    position: fixed !important;
+    top: 0 !important;
+    right: -320px !important; 
+    width: 280px !important;
+    height: 100vh !important;
+    transform: translateX(0) !important;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), right 0.4s ease !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Sidebar එක Active වුණාම සිරස්ව ලස්සනට මතුවේ */
+  .nav-links.active {
+    right: 0 !important;
+    transform: translateX(0) !important;
+  }
+
+  /* පිටුපස බ්ලර් කරන පසුබිම් වැස්ම (Overlay) */
+  .menu-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    z-index: 999 !important; /* දර්ශනය වන මෙනුවට වඩා යටින් තිබිය යුතුයි */
+  }
+}
