@@ -10,6 +10,18 @@ const Header = () => {
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
 
+  // 🌟 Mobile Menu එක ඇරුණාම පසුබිම Scroll වීම සහ දෙපැත්තට පැනීම සම්පූර්ණයෙන්ම නවත්වයි
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
   // සයිට් එක පහළට scroll කරද්දී header එක සිහින් වී වීදුරු ස්වභාවයක් (Glassmorphism) ගැනීමට
   useEffect(() => {
     const handleScroll = () => {
